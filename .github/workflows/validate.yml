@@ -1,28 +1,27 @@
 name: Validate
-
+ 
 on:
   push:
   pull_request:
   schedule:
     - cron: "0 7 * * 1"
   workflow_dispatch:
-
+ 
 jobs:
   hassfest:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: home-assistant/actions/hassfest@master
-
-  hacs:
+ 
+  marketplace:
     runs-on: ubuntu-latest
     steps:
+      # Home Assistant Marketplace validation (the action keeps its original name)
       - uses: hacs/action@main
         with:
           category: integration
-          # Brand images ship locally in custom_components/hass_sonic/brand/ (HA 2026.3+)
-          ignore: brands
-
+ 
   tests:
     runs-on: ubuntu-latest
     steps:
@@ -32,3 +31,4 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements_test.txt
       - run: pytest -q
+ 
