@@ -47,24 +47,24 @@ async def test_everything(hass: HomeAssistant, hub):
     S=lambda e: hass.states.get(e)
     for e in sorted(hass.states.async_entity_ids()):
         st=S(e); print(e, "=", st.state, {k:v for k,v in st.attributes.items() if k not in ("friendly_name","icon","supported_features","entity_picture")})
-    assert S("binary_sensor.psysonic_hub_playing").state=="on"
-    assert S("binary_sensor.psysonic_hub_hub_connected").state=="on"
-    assert S("binary_sensor.psysonic_hub_laptop_online").state=="on"
-    assert S("binary_sensor.psysonic_hub_phone_online").state=="on"
-    assert S("sensor.psysonic_hub_now_playing").state=="A – Song"
-    assert S("sensor.psysonic_hub_active_device").state=="Laptop"
-    assert S("sensor.psysonic_hub_room").state=="Navidrome · lincoln"
-    assert S("sensor.psysonic_hub_connected_devices").state=="2"
-    assert S("switch.psysonic_hub_shuffle").state=="off"
-    assert S("select.psysonic_hub_repeat").state=="all"
-    assert S("select.psysonic_hub_output_device").state=="Laptop"
+    assert S("binary_sensor.hass_sonic_hub_playing").state=="on"
+    assert S("binary_sensor.hass_sonic_hub_hub_connected").state=="on"
+    assert S("binary_sensor.hass_sonic_hub_laptop_online").state=="on"
+    assert S("binary_sensor.hass_sonic_hub_phone_online").state=="on"
+    assert S("sensor.hass_sonic_hub_now_playing").state=="A – Song"
+    assert S("sensor.hass_sonic_hub_active_device").state=="Laptop"
+    assert S("sensor.hass_sonic_hub_room").state=="Navidrome · lincoln"
+    assert S("sensor.hass_sonic_hub_connected_devices").state=="2"
+    assert S("switch.hass_sonic_hub_shuffle").state=="off"
+    assert S("select.hass_sonic_hub_repeat").state=="all"
+    assert S("select.hass_sonic_hub_output_device").state=="Laptop"
 
     # Controls
-    await hass.services.async_call("switch","turn_on",{"entity_id":"switch.psysonic_hub_shuffle"},blocking=True)
-    await hass.services.async_call("select","select_option",{"entity_id":"select.psysonic_hub_repeat","option":"one"},blocking=True)
-    await hass.services.async_call("select","select_option",{"entity_id":"select.psysonic_hub_output_device","option":"Phone"},blocking=True)
+    await hass.services.async_call("switch","turn_on",{"entity_id":"switch.hass_sonic_hub_shuffle"},blocking=True)
+    await hass.services.async_call("select","select_option",{"entity_id":"select.hass_sonic_hub_repeat","option":"one"},blocking=True)
+    await hass.services.async_call("select","select_option",{"entity_id":"select.hass_sonic_hub_output_device","option":"Phone"},blocking=True)
     with pytest.raises(HomeAssistantError, match="only be changed on the device"):
-        await hass.services.async_call("media_player","volume_set",{"entity_id":"media_player.psysonic_hub","volume_level":0.5},blocking=True)
+        await hass.services.async_call("media_player","volume_set",{"entity_id":"media_player.hass_sonic_hub","volume_level":0.5},blocking=True)
     print(hub.posts)
     assert ("shuffle",{"value":True}) in hub.posts and ("repeat",{"value":"one"}) in hub.posts and ("transfer",{"device":"d2"}) in hub.posts
 
@@ -72,15 +72,15 @@ async def test_everything(hass: HomeAssistant, hub):
     new={**STATE,"playing":False,"active_device":{"id":"d3","name":"TV","kind":"tv"},
          "devices":[STATE["devices"][0],{"id":"d3","name":"TV","kind":"tv"}]}
     await hub.push.put(new); await settle(hass)
-    assert S("binary_sensor.psysonic_hub_playing").state=="off"
-    assert S("binary_sensor.psysonic_hub_phone_online").state=="off"
-    assert S("binary_sensor.psysonic_hub_tv_online").state=="on"
-    assert S("select.psysonic_hub_output_device").attributes["options"]==["Laptop","TV"]
-    assert S("sensor.psysonic_hub_active_device").state=="TV"
+    assert S("binary_sensor.hass_sonic_hub_playing").state=="off"
+    assert S("binary_sensor.hass_sonic_hub_phone_online").state=="off"
+    assert S("binary_sensor.hass_sonic_hub_tv_online").state=="on"
+    assert S("select.hass_sonic_hub_output_device").attributes["options"]==["Laptop","TV"]
+    assert S("sensor.hass_sonic_hub_active_device").state=="TV"
 
     # Stream drops -> hub connected goes off
     await hub.push.put(None); await settle(hass)
-    assert S("binary_sensor.psysonic_hub_hub_connected").state=="off"
+    assert S("binary_sensor.hass_sonic_hub_hub_connected").state=="off"
 
     entry=hass.config_entries.async_entries(DOMAIN)[0]
     assert await hass.config_entries.async_unload(entry.entry_id)

@@ -43,7 +43,7 @@ class HassSonicConfigFlow(ConfigFlow, domain=DOMAIN):
                     errors["base"] = "cannot_connect"
             if not errors:
                 return self.async_create_entry(
-                    title="Psysonic Hub", data={CONF_URL: url, CONF_API_TOKEN: token}
+                    title="HASS-Sonic Hub", data={CONF_URL: url, CONF_API_TOKEN: token}
                 )
 
         return self.async_show_form(

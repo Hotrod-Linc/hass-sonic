@@ -11,7 +11,7 @@ from .coordinator import HassSonicCoordinator
 
 
 class HassSonicEntity(CoordinatorEntity[HassSonicCoordinator]):
-    """All entities hang off one "Psysonic Hub" device."""
+    """All entities hang off one "HASS-Sonic Hub" device."""
 
     _attr_has_entity_name = True
 
