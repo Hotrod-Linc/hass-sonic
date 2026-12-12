@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to your Psysonic Hub",
+        "description": "HASS-Sonic is a community integration and is not affiliated with the Psysonic project.\n\nEnter your hub's address and its full-control API_TOKEN (the read-only token can't send play/pause/etc.).",
+        "data": {
+          "url": "Hub URL",
+          "api_token": "API token (API_TOKEN)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Couldn't reach the hub at that URL.",
+      "invalid_auth": "The hub rejected that token."
+    },
+    "abort": {
+      "already_configured": "This hub is already set up."
+    }
+  }
+}

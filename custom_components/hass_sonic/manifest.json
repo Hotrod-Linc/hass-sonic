@@ -1,0 +1,15 @@
+{
+  "domain": "hass_sonic",
+  "name": "HASS-Sonic",
+  "codeowners": [
+    "@Hotrod-Linc"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Hotrod-Linc/hass-sonic",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Hotrod-Linc/hass-sonic/issues",
+  "requirements": [],
+  "version": "0.4.0"
+}
