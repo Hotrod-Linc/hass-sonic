@@ -14,7 +14,11 @@
 
 > [!IMPORTANT]
 > **HASS-Sonic is an independent, community-made project. It is not affiliated with, endorsed by, or supported by the Psysonic project or its maintainers.**
-> "Psysonic" and the Psysonic logos are trademarks of the Psysonic project maintainers. This project uses the name only to say which software it works with. It contains no Psysonic code or artwork. Please report problems with this integration [here](https://github.com/Hotrod-Linc/hass-sonic/issues), not to the Psysonic project.
+> "Psysonic" and the Psysonic logos are trademarks of the Psysonic project maintainers. This project uses the name only to say which software it works with. It contains no Psysonic code or artwork. Please report problems with this integration [here](https://github.com/Hotrod-Linc/hass-sonic/issues), not to the Psysonic project.  
+
+>[!WARNING]
+**HASS-Sonic was built with Claude. I am not a Developer, as such this code it provided as is with no warranty or guarantee.**
+Everything this integration does can be done by hand with the documentation provided by the PsySonic developers, I just wanted a nice put together package for my Home Assistant Instance. I may from time to time add more features depending on the API from PsySonic-Hub, but otherwise I consider this feature complete, and if you have suggestions on improvements I would recommend forking the project.
 
 HASS-Sonic connects Home Assistant to a self-hosted **Psysonic Hub** through the hub's public [REST API](https://github.com/Psysonic/psysonic-hub/blob/main/docs/API.md). You can see what's playing on your Psysonic players, control them, and move playback between devices from dashboards and automations.
 
