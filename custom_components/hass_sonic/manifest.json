@@ -1,6 +1,7 @@
 {
   "domain": "hass_sonic",
   "name": "HASS-Sonic",
+  "categories": ["media_entertainment.music_radio_services"],
   "codeowners": [
     "@Hotrod-Linc"
   ],
