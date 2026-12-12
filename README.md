@@ -33,6 +33,11 @@ HASS-Sonic connects Home Assistant to a self-hosted **Psysonic Hub** through the
 ## Installation
 
 ### HACS (custom repository)
+
+[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Hotrod-Linc&repository=hass-sonic&category=integration)
+
+Click the button above to open HASS-Sonic in HACS with the repository already filled in, then download it and restart Home Assistant. To add it by hand instead:
+
 1. In HACS, open the ⋮ menu and choose **Custom repositories**.
 2. Add `https://github.com/Hotrod-Linc/hass-sonic` with the type **Integration**.
 3. Search for **HASS-Sonic**, download it, and restart Home Assistant.
@@ -43,7 +48,9 @@ HASS-Sonic connects Home Assistant to a self-hosted **Psysonic Hub** through the
 
 ## Setup
 
-Go to **Settings → Devices & services → Add integration → HASS-Sonic** and enter:
+[![Open your Home Assistant instance and start setting up HASS-Sonic.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=hass_sonic)
+
+Click the button above, or go to **Settings → Devices & services → Add integration → HASS-Sonic**, and enter:
 
 | Field | Example |
 |---|---|
